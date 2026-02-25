@@ -7,6 +7,14 @@ namespace SP2026_Assignment3_amcdavid
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            // Load Hugging Face API key from local JSON or environment variable
+            builder.Configuration.AddJsonFile("appsettings.local.json", optional: true, reloadOnChange: true);
+
+            string hfToken = builder.Configuration["HF_API_KEY"]
+                             ?? Environment.GetEnvironmentVariable("HF_API_KEY");
+
+            // Optional: Use the token somewhere in your services, e.g. for API calls
+            builder.Services.AddSingleton(new HuggingFaceService(hfToken));
             builder.Services.AddControllersWithViews();
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
             if (builder.Environment.IsDevelopment())
