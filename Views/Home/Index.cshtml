@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<div class="jumbotron text-center" style="background: linear-gradient(135deg, #1a1a1a 0%, #1f1f1f 50%, #0a0a0a 100%); color: white; border-radius: 12px; padding: 60px 40px; margin-bottom: 30px; border: 1px solid #333;">
+    <h1 style="font-size: 3rem; font-weight: 700; letter-spacing: 2px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Movie & Actor Manager</h1>
+    <p class="lead" style="font-size: 1.2rem; max-width: 600px; margin: 20px auto; color: #b3b3b3;">
+        Welcome to the Movie & Actor Manager! Browse and manage a collection of movies and actors,
+        explore actor profiles, and see which actors starred in which movies.
+    </p>
+    <hr style="border-color: rgba(255,255,255,0.2); margin: 30px 0;" />
+    <a class="btn btn-primary btn-lg mr-2" href="/Movies" style="border-radius: 25px; padding: 12px 35px; font-weight: 600;">Browse Movies</a>
+    <a class="btn btn-outline-light btn-lg" href="/Actors" style="border-radius: 25px; padding: 12px 35px; font-weight: 600;">Browse Actors</a>
+</div>
+<div class="row text-center mt-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm" style="border-radius: 10px; border: 1px solid #333;">
+            <div class="card-body">
+                <h5 class="card-title mt-2">Movies</h5>
+                <p class="card-text">Browse the full movie catalog, view details, and manage entries.</p>
+                <a href="/Movies" class="btn btn-primary">Go to Movies</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm" style="border-radius: 10px; border: 1px solid #333;">
+            <div class="card-body">
+                <h5 class="card-title mt-2">Actors</h5>
+                <p class="card-text">Explore actor profiles and their filmographies.</p>
+                <a href="/Actors" class="btn btn-primary">Go to Actors</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm" style="border-radius: 10px; border: 1px solid #333;">
+            <div class="card-body">
+                <h5 class="card-title mt-2">Movie & Actors</h5>
+                <p class="card-text">See which actors starred in which movies.</p>
+                <a href="/MovieActors" class="btn btn-primary">Go to Pairings</a>
+            </div>
+        </div>
+    </div>
+</div>

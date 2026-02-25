@@ -1,0 +1,55 @@
+﻿@model IEnumerable<SP2026_Assignment3_amcdavid.Models.Movie>
+@{
+    ViewData["Title"] = "Movies";
+}
+<div class="page-header">
+    <h1>Movies</h1>
+</div>
+<a class="btn btn-primary mb-3" asp-action="Create">Add New Movie</a>
+<table id="moviesTable" class="table table-striped">
+    <thead>
+        <tr>
+            <th>Poster</th>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>IMDB</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td><img src="@movie.PosterUrl" alt="@movie.Title" style="width:60px;height:90px;object-fit:cover;" /></td>
+                <td>@movie.Title</td>
+                <td>@movie.Genre</td>
+                <td>@movie.Year</td>
+                <td><a href="@movie.ImdbUrl" target="_blank">IMDB</a></td>
+                <td>
+                    <a class="btn btn-sm" asp-action="Details" asp-route-id="@movie.Id" style="background-color:#1f1f1f; color:#e5e5e5; border:1px solid #555;">Details</a>
+                    <a class="btn btn-sm" asp-action="Edit" asp-route-id="@movie.Id" style="background-color:#333; color:#e5e5e5; border:1px solid #555;">Edit</a>
+                    <a class="btn btn-sm" asp-action="Delete" asp-route-id="@movie.Id" style="background-color:#e50914; color:#ffffff !important; border:none;">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#moviesTable').DataTable({
+                pageLength: 5,
+                lengthMenu: [[5, 10, 15, 20, 25], [5, 10, 15, 20, 25]],
+                columns: [
+                    { orderable: false }, // Poster
+                    { orderable: true },  // Title
+                    { orderable: true },  // Genre
+                    { orderable: true },  // Year
+                    { orderable: false }, // IMDB
+                    { orderable: false }  // Actions
+                ]
+            });
+        });
+    </script>
+}

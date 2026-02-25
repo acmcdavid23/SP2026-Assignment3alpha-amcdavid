@@ -1,0 +1,92 @@
+﻿@model SP2026_Assignment3_amcdavid.ViewModels.MovieDetailsViewModel
+@using System.Linq
+@{
+    ViewData["Title"] = "Movie Details";
+}
+<h1>@Model.Movie.Title</h1>
+<div class="row">
+    <div class="col-md-3">
+        <img src="@Model.Movie.PosterUrl" alt="@Model.Movie.Title" style="width:100%;object-fit:cover;" />
+    </div>
+    <div class="col-md-9">
+        <p><strong>Genre:</strong> @Model.Movie.Genre</p>
+        <p><strong>Year:</strong> @Model.Movie.Year</p>
+        <p><a href="@Model.Movie.ImdbUrl" target="_blank" class="btn btn-sm" style="background-color:#1f1f1f; color:#e5e5e5 !important; border:1px solid #555;">View on IMDB</a></p>
+        <a asp-action="Edit" asp-route-id="@Model.Movie.Id" class="btn btn-sm" style="background-color:#333; color:#e5e5e5 !important; border:1px solid #555;">Edit</a>
+        <a asp-action="Index" class="btn btn-sm" style="background-color:#1f1f1f; color:#e5e5e5 !important; border:1px solid #555;">Back to Movies</a>
+    </div>
+</div>
+<hr />
+<h2>Actors in This Movie</h2>
+@if (Model.Actors == null || !Model.Actors.Any())
+{
+    <p>No actors linked to this movie yet.</p>
+}
+else
+{
+    <table id="actorsMovie" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>IMDB Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var actor in Model.Actors)
+            {
+                <tr>
+                    <td><img src="@actor.PhotoUrl" alt="@actor.Name" style="width:50px;height:50px;object-fit:cover;border-radius:50%;" /></td>
+                    <td>@actor.Name</td>
+                    <td>@actor.Gender</td>
+                    <td>@actor.Age</td>
+                    <td><a href="@actor.ImdbUrl" target="_blank" class="btn btn-sm" style="background-color:#1f1f1f; color:#e5e5e5 !important; border:1px solid #555;">IMDB</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<hr />
+<h2>Reddit Sentiment Analysis</h2>
+<h3>Overall Sentiment: @Model.OverallSentiment</h3>
+@if (Model.RedditSentiments.Count == 0)
+{
+    <p>No Reddit comments found for this movie.</p>
+}
+else
+{
+    <table id="redditCommentsMovie" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Reddit Comment</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.RedditSentiments)
+            {
+                <tr>
+                    <td>@item.Comment</td>
+                    <td>@item.Sentiment</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#redditCommentsMovie').DataTable({
+                "pageLength": 5,
+                "lengthMenu": [[5, 10, 15, 20, 25], [5, 10, 15, 20, 25]]
+            });
+            $('#actorsMovie').DataTable({
+                "pageLength": 5,
+                "lengthMenu": [[1,2,3,4,5,6,7,8,9,10], [1,2,3,4,5,6,7,8,9,10]]
+            });
+        });
+    </script>
+}

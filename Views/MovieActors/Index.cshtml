@@ -1,0 +1,83 @@
+﻿@model IEnumerable<SP2026_Assignment3_amcdavid.Models.MovieActor>
+@{
+    ViewData["Title"] = "Movie & Actors";
+}
+<div class="page-header">
+    <h1>Movie & Actors</h1>
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary text-center">
+        No movie & actor links found.
+    </div>
+}
+else
+{
+    <table id="movieActorsTable" class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Movie Poster</th>
+                <th>Movie</th>
+                <th>Actor Photo</th>
+                <th>Actor</th>
+                <th>Genre</th>
+                <th>Year</th>
+                <th>Movie IMDB</th>
+                <th>Actor IMDB</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ma in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="@ma.Movie.PosterUrl" alt="@ma.Movie.Title" style="width:50px;height:75px;object-fit:cover;border-radius:5px;" />
+                    </td>
+                    <td>
+                        <a asp-controller="Movies" asp-action="Details" asp-route-id="@ma.Movie.Id">
+                            @ma.Movie.Title
+                        </a>
+                    </td>
+                    <td>
+                        <img src="@ma.Actor.PhotoUrl" alt="@ma.Actor.Name" style="width:50px;height:50px;object-fit:cover;border-radius:50%;" />
+                    </td>
+                    <td>
+                        <a asp-controller="Actors" asp-action="Details" asp-route-id="@ma.Actor.Id">
+                            @ma.Actor.Name
+                        </a>
+                    </td>
+                    <td>@ma.Movie.Genre</td>
+                    <td>@ma.Movie.Year</td>
+                    <td>
+                        <a href="@ma.Movie.ImdbUrl" target="_blank" class="btn btn-sm" style="background-color:#1f1f1f; color:#e5e5e5; border:1px solid #555;">IMDB</a>
+                    </td>
+                    <td>
+                        <a href="@ma.Actor.ImdbUrl" target="_blank" class="btn btn-sm" style="background-color:#1f1f1f; color:#e5e5e5; border:1px solid #555;">IMDB</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#movieActorsTable').DataTable({
+                pageLength: 5,
+                lengthMenu: [[5, 10, 15, 20, 25], [5, 10, 15, 20, 25]],
+                order: [[1, "asc"]],
+                columns: [
+                    { orderable: false }, // Movie Poster
+                    { orderable: true },  // Movie title
+                    { orderable: false }, // Actor Photo
+                    { orderable: true },  // Actor Name
+                    { orderable: true },  // Genre
+                    { orderable: true },  // Year
+                    { orderable: false }, // Movie IMDB
+                    { orderable: false }  // Actor IMDB
+                ],
+                stateSave: true
+            });
+        });
+    </script>
+}
